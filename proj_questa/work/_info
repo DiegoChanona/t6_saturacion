@@ -1,0 +1,104 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+!s11f vlog 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 dC:/quartus/aritmetica_digital/t6_saturacion/proj_questa
+T_opt
+!s110 1783218955
+V4ahYKXRo`1Q`5]Ro^J0@G1
+04 12 4 work tb_adder_sat fast 0
+=1-200b746dff95-6a49c30a-e8-382c
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM10U3 
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+Z3 tCvgOpt 0
+n@_opt
+OL;O;2024.3;79
+vadder_sat
+2../src/adder_sat.sv
+Z4 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z5 !s110 1783218953
+!i10b 1
+!s100 _36<1h`AJ]F@DMC;i;ZV_0
+IR0K8e@oMmBn3GeL8A`gcl0
+S1
+R2
+w1783218943
+8../src/adder_sat.sv
+F../src/adder_sat.sv
+!i122 6
+L0 1 44
+Z6 VDg1SIo80bB@j0V0VzS_@n1
+Z7 OL;L;2024.3;79
+r1
+!s85 0
+31
+Z8 !s108 1783218953.000000
+!s107 ../src/adder_sat.sv|
+!s90 ../src/adder_sat.sv|
+!i113 0
+Z9 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R3
+vppa
+2../src/ppa.sv
+R4
+R5
+!i10b 1
+!s100 ;K?BN]:ig;LcRgcKRdIka3
+ILVM94@QoI4cf^G_9T9hQm2
+S1
+R2
+w1783216100
+8../src/ppa.sv
+F../src/ppa.sv
+!i122 5
+L0 1 69
+R6
+R7
+r1
+!s85 0
+31
+R8
+!s107 ../src/ppa.sv|
+!s90 ../src/ppa.sv|
+!i113 0
+R9
+R3
+vtb_adder_sat
+2../src/tb/tb_adder_sat.sv
+R4
+R5
+!i10b 1
+!s100 93Q<@TUbNGkoOaKTzP<;R1
+I1O6J<FFbh2<dZX3ldDbAK0
+S1
+R2
+w1783216497
+8../src/tb/tb_adder_sat.sv
+F../src/tb/tb_adder_sat.sv
+!i122 7
+L0 3 121
+R6
+R7
+r1
+!s85 0
+31
+R8
+!s107 ../src/tb/tb_adder_sat.sv|
+!s90 ../src/tb/tb_adder_sat.sv|
+!i113 0
+R9
+R3
