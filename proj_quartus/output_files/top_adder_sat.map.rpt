@@ -1,0 +1,1008 @@
+Analysis & Synthesis report for top_adder_sat
+Wed Jul  8 19:57:34 2026
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Parameter Settings for User Entity Instance: Top-level Entity: |top_adder_sat
+ 11. Parameter Settings for User Entity Instance: adder_sat:u_adder_sat
+ 12. Parameter Settings for User Entity Instance: adder_sat:u_adder_sat|ppa:u_ppa
+ 13. Port Connectivity Checks: "adder_sat:u_adder_sat|ppa:u_ppa"
+ 14. Post-Synthesis Netlist Statistics for Top Partition
+ 15. Elapsed Time Per Partition
+ 16. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Jul  8 19:57:34 2026           ;
+; Quartus Prime Version           ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Revision Name                   ; top_adder_sat                                   ;
+; Top-level Entity Name           ; top_adder_sat                                   ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 644                                             ;
+; Total pins                      ; 1                                               ;
+; Total virtual pins              ; 644                                             ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CEBA2F17C6        ;                    ;
+; Top-level entity name                                                           ; top_adder_sat      ; top_adder_sat      ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 14          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 14          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-14        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                     ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------+---------+
+; ../src/top_adder_sat.sv          ; yes             ; User SystemVerilog HDL File  ; C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv ;         ;
+; ../src/ppa.sv                    ; yes             ; User SystemVerilog HDL File  ; C:/quartus/aritmetica_digital/t6_saturacion/src/ppa.sv           ;         ;
+; ../src/adder_sat.sv              ; yes             ; User SystemVerilog HDL File  ; C:/quartus/aritmetica_digital/t6_saturacion/src/adder_sat.sv     ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 1478      ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 1496      ;
+;     -- 7 input functions                    ; 1         ;
+;     -- 6 input functions                    ; 298       ;
+;     -- 5 input functions                    ; 345       ;
+;     -- 4 input functions                    ; 456       ;
+;     -- <=3 input functions                  ; 396       ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 644       ;
+;                                             ;           ;
+; Virtual pins                                ; 644       ;
+; I/O pins                                    ; 1         ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 644       ;
+; Total fan-out                               ; 8040      ;
+; Average fan-out                             ; 2.89      ;
++---------------------------------------------+-----------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                 ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------+---------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                            ; Entity Name   ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------+---------------+--------------+
+; |top_adder_sat             ; 1496 (0)            ; 644 (644)                 ; 0                 ; 0          ; 1    ; 644          ; |top_adder_sat                                 ; top_adder_sat ; work         ;
+;    |adder_sat:u_adder_sat| ; 1496 (460)          ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_adder_sat|adder_sat:u_adder_sat           ; adder_sat     ; work         ;
+;       |ppa:u_ppa|          ; 1036 (1036)         ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_adder_sat|adder_sat:u_adder_sat|ppa:u_ppa ; ppa           ; work         ;
++----------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------+---------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 644   ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 128   ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
+; 3:1                ; 128 bits  ; 256 LEs       ; 256 LEs              ; 0 LEs                  ; Yes        ; |top_adder_sat|result[13]~reg0 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |top_adder_sat ;
++----------------+-------+------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                 ;
++----------------+-------+------------------------------------------------------+
+; WIDTH          ; 128   ; Signed Integer                                       ;
++----------------+-------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: adder_sat:u_adder_sat ;
++----------------+-------+-------------------------------------------+
+; Parameter Name ; Value ; Type                                      ;
++----------------+-------+-------------------------------------------+
+; WIDTH          ; 128   ; Signed Integer                            ;
++----------------+-------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: adder_sat:u_adder_sat|ppa:u_ppa ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; WIDTH          ; 128   ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "adder_sat:u_adder_sat|ppa:u_ppa"                                                                           ;
++--------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                                                  ;
++--------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; zero_f ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
+; ov_f   ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 644                         ;
+;     SLD               ; 128                         ;
+;     plain             ; 516                         ;
+; arriav_lcell_comb     ; 1496                        ;
+;     extend            ; 1                           ;
+;         7 data inputs ; 1                           ;
+;     normal            ; 1495                        ;
+;         2 data inputs ; 165                         ;
+;         3 data inputs ; 231                         ;
+;         4 data inputs ; 456                         ;
+;         5 data inputs ; 345                         ;
+;         6 data inputs ; 298                         ;
+; boundary_port         ; 645                         ;
+;                       ;                             ;
+; Max LUT depth         ; 14.00                       ;
+; Average LUT depth     ; 9.32                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Wed Jul  8 19:57:24 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off top_adder_sat -c top_adder_sat
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 14 of the 14 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv
+    Info (12023): Found entity 1: top_adder_sat File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /quartus/aritmetica_digital/t6_saturacion/src/ppa.sv
+    Info (12023): Found entity 1: ppa File: C:/quartus/aritmetica_digital/t6_saturacion/src/ppa.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /quartus/aritmetica_digital/t6_saturacion/src/adder_sat.sv
+    Info (12023): Found entity 1: adder_sat File: C:/quartus/aritmetica_digital/t6_saturacion/src/adder_sat.sv Line: 1
+Info (12127): Elaborating entity "top_adder_sat" for the top level hierarchy
+Info (12128): Elaborating entity "adder_sat" for hierarchy "adder_sat:u_adder_sat" File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 52
+Info (12128): Elaborating entity "ppa" for hierarchy "adder_sat:u_adder_sat|ppa:u_ppa" File: C:/quartus/aritmetica_digital/t6_saturacion/src/adder_sat.sv Line: 27
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 644 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15719): Pin "result[0]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[1]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[2]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[3]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[4]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[5]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[6]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[7]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[8]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[9]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[10]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[11]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[12]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[13]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[14]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[15]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[16]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[17]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[18]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[19]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[20]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[21]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[22]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[23]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[24]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[25]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[26]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[27]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[28]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[29]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[30]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[31]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[32]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[33]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[34]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[35]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[36]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[37]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[38]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[39]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[40]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[41]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[42]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[43]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[44]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[45]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[46]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[47]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[48]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[49]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[50]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[51]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[52]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[53]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[54]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[55]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[56]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[57]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[58]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[59]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[60]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[61]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[62]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[63]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[64]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[65]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[66]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[67]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[68]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[69]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[70]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[71]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[72]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[73]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[74]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[75]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[76]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[77]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[78]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[79]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[80]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[81]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[82]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[83]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[84]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[85]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[86]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[87]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[88]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[89]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[90]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[91]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[92]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[93]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[94]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[95]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[96]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[97]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[98]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[99]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[100]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[101]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[102]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[103]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[104]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[105]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[106]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[107]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[108]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[109]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[110]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[111]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[112]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[113]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[114]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[115]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[116]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[117]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[118]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[119]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[120]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[121]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[122]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[123]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[124]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[125]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[126]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15719): Pin "result[127]" is virtual output pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 55
+    Info (15718): Pin "min_sat_value[0]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "srcb[0]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[0]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "cin" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 11
+    Info (15718): Pin "min_sat_value[127]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "srcb[126]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[126]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[127]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[127]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[125]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[125]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[124]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[124]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[123]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[123]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[120]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[120]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[119]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[119]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[122]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[122]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[121]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[121]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[118]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[118]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[116]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[116]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[117]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[117]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[115]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[115]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[114]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[114]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[112]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[112]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[113]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[113]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[111]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[111]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[94]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[94]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[93]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[93]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[92]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[92]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[91]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[91]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[90]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[90]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[89]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[89]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[88]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[88]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[87]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[87]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[84]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[84]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[85]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[85]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[86]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[86]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[83]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[83]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[82]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[82]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[81]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[81]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[80]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[80]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[79]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[79]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[78]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[78]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[77]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[77]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[76]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[76]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[75]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[75]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[74]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[74]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[73]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[73]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[72]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[72]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[71]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[71]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[68]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[68]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[69]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[69]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[70]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[70]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[67]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[67]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[66]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[66]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[65]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[65]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[64]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[64]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[63]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[63]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[62]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[62]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[61]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[61]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[60]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[60]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[59]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[59]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[58]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[58]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[57]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[57]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[56]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[56]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[55]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[55]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[54]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[54]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[52]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[52]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[53]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[53]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[51]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[51]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[50]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[50]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[49]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[49]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[48]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[48]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[47]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[47]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[32]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[32]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[33]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[33]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[34]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[34]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[31]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[31]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[46]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[46]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[44]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[44]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[45]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[45]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[43]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[43]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[35]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[35]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[38]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[38]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[36]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[36]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[37]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[37]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[39]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[39]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[42]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[42]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[40]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[40]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[41]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[41]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[16]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[16]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[17]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[17]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[22]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[22]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[21]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[21]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[20]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[20]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[19]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[19]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[28]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[28]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[29]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[29]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[30]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[30]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[27]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[27]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[24]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[24]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[25]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[25]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[23]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[23]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[26]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[26]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[18]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[18]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[15]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[15]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[14]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[14]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[13]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[13]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[12]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[12]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[11]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[11]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[3]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[3]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[4]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[4]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[5]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[5]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[6]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[6]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[8]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[8]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[9]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[9]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[7]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[7]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[10]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[10]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[2]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[2]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[1]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[1]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[110]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[110]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[109]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[109]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[108]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[108]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[107]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[107]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[106]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[106]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[105]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[105]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[104]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[104]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[103]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[103]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[100]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[100]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[101]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[101]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[102]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[102]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[99]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[99]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[98]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[98]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[97]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[97]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[95]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[95]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "srcb[96]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 6
+    Info (15718): Pin "srca[96]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 5
+    Info (15718): Pin "min_sat_value[21]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[20]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[18]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[19]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[17]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[16]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[15]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[8]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[11]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[10]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[9]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[7]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[6]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[5]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[4]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[3]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[2]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[1]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[14]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[13]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[12]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[23]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[28]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[27]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[25]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[26]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[24]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[22]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[30]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[35]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[34]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[32]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[33]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[31]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[29]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[37]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[42]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[41]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[39]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[40]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[38]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[36]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[49]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[48]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[47]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[45]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[46]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[43]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[44]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[56]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[55]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[54]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[53]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[52]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[51]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[50]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[58]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[63]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[62]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[60]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[61]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[59]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[57]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[65]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[70]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[69]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[67]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[68]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[66]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[64]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[72]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[77]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[76]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[74]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[75]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[73]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[71]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[79]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[81]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[84]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[83]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[82]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[80]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[78]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[91]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[90]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[89]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[88]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[87]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[85]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[86]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[93]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[95]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[98]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[97]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[96]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[94]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[92]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[100]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[105]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[104]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[103]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[101]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[102]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[99]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[107]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[112]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[111]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[109]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[110]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[108]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[106]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[114]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[119]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[118]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[116]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[117]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[115]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[113]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[126]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[125]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[124]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[123]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[122]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[121]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "min_sat_value[120]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 10
+    Info (15718): Pin "is_signed" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 12
+    Info (15718): Pin "sat_to_min" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 9
+    Info (15718): Pin "max_sat_value[0]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "sat_to_max" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 7
+    Info (15718): Pin "max_sat_value[127]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[18]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[21]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[20]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[19]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[17]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[15]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[16]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[8]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[11]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[10]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[9]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[5]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[7]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[6]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[4]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[3]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[2]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[1]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[14]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[13]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[12]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[23]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[25]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[28]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[27]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[26]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[24]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[22]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[30]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[32]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[35]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[34]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[33]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[31]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[29]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[37]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[39]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[42]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[41]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[40]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[38]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[36]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[43]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[49]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[47]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[48]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[45]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[46]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[44]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[56]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[55]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[54]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[53]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[52]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[50]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[51]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[58]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[60]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[63]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[62]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[61]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[59]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[57]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[65]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[67]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[70]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[69]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[68]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[66]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[64]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[72]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[74]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[77]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[76]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[75]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[73]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[71]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[79]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[81]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[84]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[83]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[82]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[80]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[78]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[86]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[88]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[91]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[90]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[89]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[87]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[85]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[93]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[95]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[98]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[97]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[96]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[94]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[92]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[100]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[102]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[105]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[104]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[103]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[101]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[99]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[107]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[109]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[112]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[111]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[110]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[108]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[106]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[114]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[116]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[119]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[118]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[117]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[115]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[113]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[126]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[125]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[124]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[123]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[122]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[120]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+    Info (15718): Pin "max_sat_value[121]" is virtual input pin File: C:/quartus/aritmetica_digital/t6_saturacion/src/top_adder_sat.sv Line: 8
+Info (21057): Implemented 2141 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 1 input pins
+    Info (21059): Implemented 0 output pins
+    Info (21061): Implemented 2140 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4903 megabytes
+    Info: Processing ended: Wed Jul  8 19:57:34 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:17
+
+

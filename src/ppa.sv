@@ -13,7 +13,7 @@ module ppa #(
   output logic             ov_f                   // Bandera de overflow
 );
 
-localparam int LEVELS = $clog2(WIDTH);
+parameter int LEVELS = $clog2(WIDTH);
 // Arrays para cada nivel del parallel prefix (Kogge-Stone)
 // Nivel 0 = valores iniciales, Nivel LEVELS = valores finales
 logic [WIDTH-1:0] g_level [0:LEVELS];   // Generate por nivel

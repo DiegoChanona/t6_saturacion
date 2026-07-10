@@ -13,7 +13,7 @@ module adder_sat#(
 );
 
 logic [WIDTH-1:0] result_sum;
-logic cout;
+logic             cout;
 
 ppa #(
     .WIDTH(WIDTH)
@@ -26,15 +26,24 @@ ppa #(
     .result(result_sum)
 );
 
-logic [WIDTH:0] sum_extended;
-assign sum_extended = {cout, result_sum}; // Extend the result to check for overflow
+// Bit de guarda dependiente del modo:
+//   unsigned -> carry-out (extension con ceros)
+//   signed   -> srca[MSB] ^ srcb[MSB] ^ cout (extension de signo)
+logic guard;
+assign guard = is_signed ? (srca[WIDTH-1] ^ srcb[WIDTH-1] ^ cout) : cout;
+
+// Suma con bit de guarda: {guard, result_sum} == srca+srcb+cin extendido a WIDTH+1 bits
+logic [WIDTH:0] sum_ext;
+assign sum_ext = {guard, result_sum};
+
+// Flags de saturacion: comparacion con signo cuando is_signed=1, sin signo si no.
 logic sat_hi;
 logic sat_lo;
 
-assign sat_hi = sat_to_max && (is_signed ? ($signed(sum_extended) > $signed(max_sat_value))
-                                         : (sum_extended > max_sat_value));
-assign sat_lo = sat_to_min && (is_signed ? ($signed(sum_extended) < $signed(min_sat_value))
-                                         : (sum_extended < min_sat_value));
+assign sat_hi = sat_to_max && (is_signed ? ($signed(sum_ext)   > $signed(max_sat_value))
+                                         : ($unsigned(sum_ext) > $unsigned(max_sat_value)));
+assign sat_lo = sat_to_min && (is_signed ? ($signed(sum_ext)   < $signed(min_sat_value))
+                                         : ($unsigned(sum_ext) < $unsigned(min_sat_value)));
 
 assign result = sat_hi ? max_sat_value :
                 sat_lo ? min_sat_value :

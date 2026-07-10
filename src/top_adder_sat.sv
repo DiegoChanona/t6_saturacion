@@ -1,5 +1,5 @@
 module top_adder_sat #(
-  parameter int WIDTH = 8
+  parameter int WIDTH = 128
 ) (
   input logic clk,
   input  logic [WIDTH-1:0] srca,

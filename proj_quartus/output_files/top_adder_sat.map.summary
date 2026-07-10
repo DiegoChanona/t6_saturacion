@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Wed Jul  8 19:57:34 2026
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : top_adder_sat
+Top-level Entity Name : top_adder_sat
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 644
+Total pins : 1
+Total virtual pins : 644
+Total block memory bits : 0
+Total DSP Blocks : 0
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0
